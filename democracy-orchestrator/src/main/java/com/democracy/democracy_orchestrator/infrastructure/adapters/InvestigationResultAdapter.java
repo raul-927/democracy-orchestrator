@@ -32,7 +32,7 @@ public class InvestigationResultAdapter implements InvestigationResultOut {
 
     @Override
     public Mono<Integer> calculateScore(InvestigationResult investigationResult) {
-        eventPublisher.init(investigationResult);
+        //eventPublisher.init(investigationResult);
         BodyInserter<InvestigationResult, ReactiveHttpOutputMessage> sendInvestigationResult = BodyInserters.fromValue(investigationResult);
         return webClient.post()
                 .uri(LOCAL_HOST_8082 + ELECTORAL_COURT + INVESTIGATION_RESULT + INSERT)

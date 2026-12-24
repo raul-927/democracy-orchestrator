@@ -6,7 +6,6 @@ import com.democracy.democracy_orchestrator.infrastructure.statemachine.states.f
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.statemachine.config.EnableStateMachineFactory;
 import org.springframework.statemachine.config.EnumStateMachineConfigurerAdapter;
@@ -25,8 +24,11 @@ public class ForkJoinStateMachine extends EnumStateMachineConfigurerAdapter<Fork
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ForkJoinStateMachine.class);
 
-    @Autowired
-    private ForkJoinActions forkJoinActions;
+    private final ForkJoinActions forkJoinActions;
+
+    public  ForkJoinStateMachine(ForkJoinActions forkJoinActions){
+        this.forkJoinActions = forkJoinActions;
+    }
 
     @Override
     public void configure(StateMachineConfigurationConfigurer<ForkJoinStates, ForkJoinEvents> config) throws Exception {

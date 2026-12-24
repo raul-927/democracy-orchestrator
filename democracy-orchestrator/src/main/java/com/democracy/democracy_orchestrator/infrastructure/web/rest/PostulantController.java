@@ -6,21 +6,17 @@ import java.util.concurrent.Executors;
 import com.democracy.democracy_orchestrator.application.services.PersonService;
 import com.democracy.democracy_orchestrator.domain.models.Person;
 import com.democracy.democracy_orchestrator.infrastructure.statemachine.events.forkjoin.ForkJoinEvents;
-import com.democracy.democracy_orchestrator.infrastructure.statemachine.events.postulation.PostulationEvents;
 import com.democracy.democracy_orchestrator.infrastructure.statemachine.trigers.forks.ForkTrigger;
-import com.democracy.democracy_orchestrator.infrastructure.statemachine.trigers.postulation.PostulantTrigger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.web.bind.annotation.*;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
-import java.util.List;
 
 
 @RestController
@@ -29,10 +25,6 @@ public class PostulantController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PostulantController.class);
     private final ExecutorService virtualThreadExecutor = Executors.newVirtualThreadPerTaskExecutor();
-
-
-    @Autowired
-    private PostulantTrigger postulantTrigger;
 
     @Autowired
     private ForkTrigger forkTrigger;
@@ -70,7 +62,6 @@ public class PostulantController {
 
     private void executeDynamicBatchProcessing(final int currentRetry, final int maxRetries) {
         LOGGER.info("Virtual Thread activo. Verificando registros pendientes...");
-
         while (true) {
             forkTrigger.initForkSaga();
             // Consultamos el registro fresco de la BD de forma no bloqueante para el sistema operativo
